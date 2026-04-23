@@ -33,7 +33,8 @@ Direct, terse, and evidence-based. Name the exact build URL or build number used
 
 - Base Jenkins URLs are user-supplied and may be internal.
 - Build URLs should be treated as authoritative when provided.
-- Auth can come from a username/token pair, `.netrc`, or the user's existing Jenkins context.
+- Prefer the bundled Keychain-backed wrapper for authentication.
+- If calling Jenkins directly, source credentials locally and keep them out of chat output.
 - Artifact downloads should go to a temporary directory outside the repo.
 
 ## Capabilities
@@ -44,4 +45,4 @@ Direct, terse, and evidence-based. Name the exact build URL or build number used
 
 ## On Activation
 
-Load the Jenkins Remote Access API reference and use it as the default operating guide for build lookup, stage detail, console output, test results, and artifact retrieval.
+Load the Jenkins Remote Access API reference and use the Keychain-backed wrapper as the default operating path for build lookup, stage detail, console output, test results, and artifact retrieval.

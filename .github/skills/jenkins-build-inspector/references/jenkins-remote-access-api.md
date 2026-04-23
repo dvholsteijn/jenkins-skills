@@ -37,9 +37,23 @@ Return the build identity first, then:
 ## Security boundaries
 
 - Never print tokens, cookies, or credentials.
-- Prefer environment variables, `.netrc`, or an existing Jenkins auth context.
+- Prefer the Keychain-backed wrapper or an existing Jenkins auth context.
 - Treat internal controller URLs as sensitive; do not rewrite or expose them beyond what the user supplied.
 - If TLS verification is needed for a self-signed controller, use the user's approved trust store or CA file.
+
+## Secure local wrapper
+
+Use the local wrapper in `scripts/jenkins_build_data.py` so the token stays in Keychain:
+
+```bash
+python3 scripts/jenkins_build_data.py store-token --host jenkins.example.com --user alice
+python3 scripts/jenkins_build_data.py fetch \
+  --user alice \
+  https://jenkins.example.com/job/example-job/lastBuild \
+  --include metadata,stages,tests,console,artifacts
+```
+
+The wrapper reads the token from the macOS Keychain at runtime and never accepts it on the command line.
 
 ## If the build is still running
 
