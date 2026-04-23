@@ -1,0 +1,11 @@
+.DS_Store
+.idea/
+*.iml
+*.log
+node_modules/
+dist/
+build/
+coverage/
+_bmad/
+.github/skills/bmad-*/
+.agents/skills/bmad-*/
